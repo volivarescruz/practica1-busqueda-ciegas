@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  # ── Ejecutar los tests automatizados ──────────────────────────────────────
+  tests:
+    build: .
+    container_name: practica1-tests
+    command: python -m pytest tests/ -v --tb=short
+    volumes:
+      - .:/app
+
+  # ── Ejecutar la GUI (requiere un servidor X en el host) ───────────────────
+  gui:
+    build: .
+    container_name: practica1-gui
+    command: >
+      bash -c "Xvfb :99 -screen 0 1280x800x24 &
+               sleep 1 &&
+               python main.py"
+    environment:
+      - DISPLAY=:99
+    volumes:
+      - .:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix
